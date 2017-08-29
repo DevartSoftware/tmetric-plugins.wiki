@@ -152,7 +152,14 @@ module Integrations {
       var issueUrl = source.path;
       var projectName = $$.try('.project-name').textContent;
 
-      return { issueId, issueName, issueUrl, projectName, serviceUrl, serviceType: 'BigIssueTrac' };
+      return { 
+        issueId,
+        issueName,
+        issueUrl,
+        projectName,
+        serviceUrl,
+        serviceType: 'BigIssueTrac'
+      };
     }
 
     /**
