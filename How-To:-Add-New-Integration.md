@@ -147,7 +147,7 @@ module Integrations {
      */
     getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
       var issueId = $$.try('.ticket-id').textContent;
-  	  var issueName = $$.try('.ticket-name').textContent;
+      var issueName = $$.try('.ticket-name').textContent;
       var serviceUrl = source.protocol + source.host;
       var issueUrl = source.path;
       var projectName = $$.try('.project-name').textContent;
@@ -170,7 +170,7 @@ module Integrations {
       if (host) {
         var container = $$.create('li');
         container.appendChild(linkElement);
-		    host.appendChild(container);
+        host.appendChild(container);
       }
     }
   }
