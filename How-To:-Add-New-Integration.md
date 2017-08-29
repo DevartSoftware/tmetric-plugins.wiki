@@ -38,47 +38,47 @@ with a following content.
 
 ```javascript
 module Integrations {
-    class BigIssueTrac implements WebToolIntegration {
-        /**
-         * The array of URLs (with wildcards) that are used to identify
-         * pages as those that belong to the service.
-         */
-        matchUrl = [
-        ];
+  class BigIssueTrac implements WebToolIntegration {
+    /**
+     * The array of URLs (with wildcards) that are used to identify
+     * pages as those that belong to the service.
+     */
+    matchUrl = [
+    ];
 
-        /**
-         * If the service may be on a custom domain implement this method
-         * to identify pages of the service by other features (e.g. meta-tags).
-         */
-        match = {
-            return false;
-        }
-
-        /**
-         * observeMutations = true means that the extension observes the page for
-         * dynamic data loading. This means that, if the tool loads some parts of
-         * the page with AJAX or generates dynamically, the TMetric extension waits
-         * until all loading is done and then adds the button to the page.
-         */
-        observeMutations = true;
-
-
-        /**
-         * Extracts information about the issue (ticket or task) from a Web
-         * page by querying the DOM model.
-         */
-        getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
-            return null;  
-        }
-
-        /**
-         * Inserts the timer button for the identified issue into a Web page.
-         */
-        render(issueElement: HTMLElement, linkElement: HTMLElement) {
-        }
+    /**
+     * If the service may be on a custom domain implement this method
+     * to identify pages of the service by other features (e.g. meta-tags).
+     */
+    match = {
+      return false;
     }
 
-	  IntegrationService.register(new BigIssueTrac());
+    /**
+     * observeMutations = true means that the extension observes the page for
+     * dynamic data loading. This means that, if the tool loads some parts of
+     * the page with AJAX or generates dynamically, the TMetric extension waits
+     * until all loading is done and then adds the button to the page.
+     */
+    observeMutations = true;
+
+
+    /**
+     * Extracts information about the issue (ticket or task) from a Web
+     * page by querying the DOM model.
+     */
+    getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
+      return null;  
+    }
+
+    /**
+     * Inserts the timer button for the identified issue into a Web page.
+     */
+    render(issueElement: HTMLElement, linkElement: HTMLElement) {
+    }
+  }
+  
+  IntegrationService.register(new BigIssueTrac());
 }
 ```
 
@@ -115,60 +115,60 @@ When you implement the `WebToolIntegration` interface the final version of
 
 ```javascript
 module Integrations {
-    class BigIssueTrac implements WebToolIntegration {
-        /**
-         * The array of URLs (with wildcards) that are used to identify
-         * pages as those that belong to the service.
-         */
-        matchUrl = [
-            '*://*.bigissuetrac.com/issues/*'
-        ];
+  class BigIssueTrac implements WebToolIntegration {
+    /**
+     * The array of URLs (with wildcards) that are used to identify
+     * pages as those that belong to the service.
+     */
+    matchUrl = [
+      '*://*.bigissuetrac.com/issues/*'
+    ];
 
-        /**
-         * If the service may be on a custom domain implement this method
-         * to identify pages of the service by other features (e.g. meta-tags).
-         */
-        match = {
-            return $$.getAttribute('meta[name=application-name]', 'content') == 'BigIssueTrac';
-        }
-
-        /**
-         * observeMutations = true means that the extension observes the page for
-         * dynamic data loading. This means that, if the tool loads some parts of
-         * the page with AJAX or generates dynamically, the TMetric extension waits
-         * until all loading is done and then adds the button to the page.
-         */
-        observeMutations = true;
-
-
-        /**
-         * Extracts information about the issue (ticket or task) from a Web
-         * page by querying the DOM model.
-         */
-        getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
-            var issueId = $$.try('.ticket-id').textContent;
-  	    	  var issueName = $$.try('.ticket-name').textContent;
-            var serviceUrl = source.protocol + source.host;
-            var issueUrl = source.path;
-            var projectName = $$.try('.project-name').textContent;
-
-            return { issueId, issueName, issueUrl, projectName, serviceUrl, serviceType: 'BigIssueTrac' };
-        }
-
-        /**
-         * Inserts the timer button for the identified issue into a Web page.
-         */
-        render(issueElement: HTMLElement, linkElement: HTMLElement) {
-            var host = $$('.link-list');
-            if (host) {
-                var container = $$.create('li');
-                container.appendChild(linkElement);
-    				    host.appendChild(container);
-            }
-        }
+    /**
+     * If the service may be on a custom domain implement this method
+     * to identify pages of the service by other features (e.g. meta-tags).
+     */
+    match = {
+      return $$.getAttribute('meta[name=application-name]', 'content') == 'BigIssueTrac';
     }
 
-	  IntegrationService.register(new BigIssueTrac());
+    /**
+     * observeMutations = true means that the extension observes the page for
+     * dynamic data loading. This means that, if the tool loads some parts of
+     * the page with AJAX or generates dynamically, the TMetric extension waits
+     * until all loading is done and then adds the button to the page.
+     */
+    observeMutations = true;
+
+
+    /**
+     * Extracts information about the issue (ticket or task) from a Web
+     * page by querying the DOM model.
+     */
+    getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
+      var issueId = $$.try('.ticket-id').textContent;
+  	  var issueName = $$.try('.ticket-name').textContent;
+      var serviceUrl = source.protocol + source.host;
+      var issueUrl = source.path;
+      var projectName = $$.try('.project-name').textContent;
+
+      return { issueId, issueName, issueUrl, projectName, serviceUrl, serviceType: 'BigIssueTrac' };
+    }
+
+    /**
+     * Inserts the timer button for the identified issue into a Web page.
+     */
+    render(issueElement: HTMLElement, linkElement: HTMLElement) {
+      var host = $$('.link-list');
+      if (host) {
+        var container = $$.create('li');
+        container.appendChild(linkElement);
+		    host.appendChild(container);
+      }
+    }
+  }
+  
+  IntegrationService.register(new BigIssueTrac());
 }
 ```
 
