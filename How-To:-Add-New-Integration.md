@@ -151,6 +151,7 @@ module Integrations {
       var serviceUrl = source.protocol + source.host;
       var issueUrl = source.path;
       var projectName = $$.try('.project-name').textContent;
+      var tagNames = $$.all('.labels').map(label => label.textContent);
 
       return { 
         issueId,
@@ -158,7 +159,8 @@ module Integrations {
         issueUrl,
         projectName,
         serviceUrl,
-        serviceType: 'BigIssueTrac'
+        serviceType: 'BigIssueTrac',
+        tagNames
       };
     }
 
