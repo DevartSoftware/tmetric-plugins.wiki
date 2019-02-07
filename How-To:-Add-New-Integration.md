@@ -1,5 +1,10 @@
-The article describes the procedure for adding a new timer integration to
-TMetric browser extension.
+This article explains how you can add a new timer integration with a web app that is not yet supported by TMetric.
+
+The primary way to add an integration is to contribute to this repository. Just follow the instructions below.
+
+But what if you have your custom private web app? We won't add it to our repository and using the extension in a development mode is a lame option.
+
+We provide a way to support your private system. If that's your case refer to [How to: Integrate TMetric with Private Web App](https://github.com/DevartSoftware/tmetric-plugins/wiki/How-to:-Integrate-TMetric-with-Private-Web-App) article.
 
 ## Objective
 Add the **Start Timer** button to an issue page of the **virtual Web app** called
