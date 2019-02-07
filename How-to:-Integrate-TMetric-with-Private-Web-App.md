@@ -5,7 +5,7 @@ This article explains how to to integrate TMetric with your private without havi
 * You use a private CRM, ERP or a project management system.
 * You have access to web page templates or the source code.
 
-If you want to support a public web app, please contribute to this repository.
+If you want to support a public web app, please [contribute to this repository](How-To:-Add-New-Integration).
 
 ## Embedding placeholder into page
 
