@@ -23,11 +23,9 @@ if you've never done this before.
 3. Open the project's folder and build the project by running the following script.
 ```sh
 $ npm install
-$ npm -g install gulp-cli
-$ npm -g install typescript@1.8.x
-$ gulp build
+$ npx gulp
 ```
-If you are building on Windows you can simply run `install.bat` and then `build.bat`.
+If you are building on Windows you can simply run `build.bat`.
 
 ## Writing code
 
@@ -38,7 +36,7 @@ TMetric browser extension as well as sample code is written in
 The code inserting the timer button into a Web page runs as
 [content script](https://developer.chrome.com/extensions/content_scripts).
 
-Create `bigIssueTrac.ts` file in `src\in-page-scripts\integrations\` folder
+Create `bigIssueTrac.ts` file in `src/in-page-scripts/integrations/` folder
 with a following content.
 
 ```javascript
@@ -84,32 +82,21 @@ class BigIssueTrac implements WebToolIntegration {
 IntegrationService.register(new BigIssueTrac());
 ```
 
-### 2. Include the integration file to the project
-1. Add `bigIssueTrac.ts` to the `files` section on the `src\tsconfig.json`
-file to compile it.
-```json
+### 2. Add the description of integration
+1. Add `bigIssueTrac.svg` logo to the `src/images/integrations` folder
+1. Add description to array of descriptions stored in `items` variable in the `src/background/webToolDescriptions.ts` file
+```js
 {
-    "files": [
-        "in-page-scripts/integrations/bigIssueTrac.ts",
-    ]
+    serviceType: 'BigIssueTrac',
+    serviceName: 'Big Issue Trac',
+    icon: 'bigIssueTrac.svg',
+    origins: ['https://*.bigIssueTrac.com/*'],
+    scripts: {
+        js: ['in-page-scripts/integrations/bigIssueTrac.js']
+    }
 }
 ```
-*The sample is not the full tsconfig.json.*
-
-2. Add `bigIssueTrac.js` to the `content_scripts -> js` section on the
-`src\manifest.json` to include the script into the extension.
-```json
-{
-    "content_scripts": [
-        {
-            "js": [
-                "in-page-scripts/integrations/bigIssueTrac.js",
-            ]
-        }
-    ]
-}
-```
-*The sample is not the full manifest.json.*
+*The sample is not the full webToolDescriptions.ts.*
 
 ### 3. Implement integration's methods
 When you implement the `WebToolIntegration` interface the final version of
