@@ -83,7 +83,7 @@ IntegrationService.register(new BigIssueTrac());
 ```
 
 ### 2. Add the description of integration
-1. Add `bigIssueTrac.svg` logo to the `src/images/integrations` folder
+1. Add `bigIssueTrac.svg` logo to the `src/images/integrations/` folder
 1. Add description to array of descriptions stored in `items` variable in the `src/background/webToolDescriptions.ts` file
 ```js
 {
