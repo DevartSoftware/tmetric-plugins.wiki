@@ -41,49 +41,41 @@ with a following content.
 
 ```javascript
 class BigIssueTrac implements WebToolIntegration {
-  /**
-   * The array of URLs (with wildcards) that are used to identify
-   * pages as those that belong to the service.
-   */
-  matchUrl = [
-  ];
+    /**
+     * The array of URLs (with wildcards) that are used to identify
+     * pages as those that belong to the service.
+     */
+    matchUrl = [
+    ];
 
-  /**
-   * If the service may be on a custom domain implement this method
-   * to identify pages of the service by other features (e.g. meta-tags).
-   */
-  match = {
-    return false;
-  }
+    /**
+     * If the service may be on a custom domain implement this method
+     * to identify pages of the service by other features (e.g. meta-tags).
+     */
+    match(source: Source) {
+        return false;
+    }
 
-  /**
-   * observeMutations = true means that the extension observes the page for
-   * dynamic data loading. This means that, if the tool loads some parts of
-   * the page with AJAX or generates dynamically, the TMetric extension waits
-   * until all loading is done and then adds the button to the page.
-   */
-  observeMutations = true;
+    /**
+     * Extracts information about the issue (ticket or task) from a Web
+     * page by querying the DOM model.
+     */
+    getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
+        return null;    
+    }
 
-  /**
-   * Extracts information about the issue (ticket or task) from a Web
-   * page by querying the DOM model.
-   */
-  getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
-    return null;  
-  }
-
-  /**
-   * Inserts the timer button for the identified issue into a Web page.
-   */
-  render(issueElement: HTMLElement, linkElement: HTMLElement) {
-  }
+    /**
+     * Inserts the timer button for the identified issue into a Web page.
+     */
+    render(issueElement: HTMLElement, linkElement: HTMLElement) {
+    }
 }
 
 IntegrationService.register(new BigIssueTrac());
 ```
 
 ### 2. Add the description of integration
-1. Add `bigIssueTrac.svg` logo to the `src/images/integrations/` folder
+1. Add `bigIssueTrac.svg` logo (size is 400x160) to the `src/images/integrations/` folder
 1. Add description to array of descriptions stored in `items` variable in the `src/background/webToolDescriptions.ts` file
 ```js
 {
@@ -104,65 +96,59 @@ When you implement the `WebToolIntegration` interface the final version of
 
 ```javascript
 class BigIssueTrac implements WebToolIntegration {
-  /**
-   * The array of URLs (with wildcards) that are used to identify
-   * pages as those that belong to the service.
-   */
-  matchUrl = [
-    '*://*.bigissuetrac.com/issues/*'
-  ];
 
-  /**
-   * If the service may be on a custom domain implement this method
-   * to identify pages of the service by other features (e.g. meta-tags).
-   */
-  match = {
-    return $$.getAttribute('meta[name=application-name]', 'content') == 'BigIssueTrac';
-  }
+    /**
+     * The array of URLs (with wildcards) that are used to identify
+     * pages as those that belong to the service.
+     */
+    matchUrl = [
+        '*://*.bigissuetrac.com/issues/*'
+    ];
 
-  /**
-   * observeMutations = true means that the extension observes the page for
-   * dynamic data loading. This means that, if the tool loads some parts of
-   * the page with AJAX or generates dynamically, the TMetric extension waits
-   * until all loading is done and then adds the button to the page.
-   */
-  observeMutations = true;
-
-
-  /**
-   * Extracts information about the issue (ticket or task) from a Web
-   * page by querying the DOM model.
-   */
-  getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
-    var issueId = $$.try('.ticket-id').textContent;
-    var issueName = $$.try('.ticket-name').textContent;
-    var serviceUrl = source.protocol + source.host;
-    var issueUrl = source.path;
-    var projectName = $$.try('.project-name').textContent;
-    var tagNames = $$.all('.labels').map(label => label.textContent);
-
-    return { 
-      issueId,
-      issueName,
-      issueUrl,
-      projectName,
-      serviceUrl,
-      serviceType: 'BigIssueTrac',
-      tagNames
-    };
-  }
-
-  /**
-   * Inserts the timer button for the identified issue into a Web page.
-   */
-  render(issueElement: HTMLElement, linkElement: HTMLElement) {
-    var host = $$('.link-list');
-    if (host) {
-      var container = $$.create('li');
-      container.appendChild(linkElement);
-      host.appendChild(container);
+    /**
+     * If the service may be on a custom domain implement this method
+     * to identify pages of the service by other features (e.g. meta-tags).
+     */
+    match() {
+        return $$.getAttribute('meta[name=application-name]', 'content') == 'BigIssueTrac';
     }
-  }
+    
+    /**
+     * The identifier of the element, which contains the task details
+     * and inside which the button will be rendered.
+     */    
+    issueElementSelector = [
+        '.ticket'
+    ];
+
+    /**
+     * Extracts information about the issue (ticket or task) from a Web
+     * page by querying the DOM model.
+     */
+    getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
+
+        const issueId = $$.try('.ticket-id', issueElement).textContent;
+        const issueName = $$.try('.ticket-name', issueElement).textContent;
+        const serviceUrl = source.protocol + source.host;
+        const issueUrl = source.path;
+        const projectName = $$.try('.project-name', issueElement).textContent;
+        const tagNames = $$.all('.labels', issueElement).map(label => label.textContent);
+        const serviceType = 'BigIssueTrac'
+
+        return { issueId, issueName, issueUrl, projectName, serviceUrl, serviceType, tagNames };
+    }
+
+    /**
+     * Inserts the timer button for the identified issue into a Web page.
+     */
+    render(issueElement: HTMLElement, linkElement: HTMLElement) {
+        var host = $$('.link-list', issueElement);
+        if (host) {
+            const container = $$.create('li');
+            container.appendChild(linkElement);
+            host.appendChild(container);
+        }
+    }
 }
 
 IntegrationService.register(new BigIssueTrac());
