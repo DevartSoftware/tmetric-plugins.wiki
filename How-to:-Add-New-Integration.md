@@ -39,7 +39,7 @@ The code inserting the timer button into a Web page runs as
 Create `bigIssueTrac.ts` file in `src/in-page-scripts/integrations/` folder
 with a following content.
 
-```javascript
+```ts
 class BigIssueTrac implements WebToolIntegration {
     /**
      * The array of URLs (with wildcards) that are used to identify
@@ -61,7 +61,7 @@ class BigIssueTrac implements WebToolIntegration {
      * page by querying the DOM model.
      */
     getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
-        return null;    
+        return undefined;    
     }
 
     /**
@@ -77,7 +77,7 @@ IntegrationService.register(new BigIssueTrac());
 ### 2. Add the description of integration
 1. Add `bigIssueTrac.svg` logo (size is 400x160) to the `src/images/integrations/` folder
 1. Add description to array of descriptions stored in `items` variable in the `src/background/webToolDescriptions.ts` file
-```js
+```ts
 {
     serviceType: 'BigIssueTrac',
     serviceName: 'Big Issue Trac',
@@ -112,11 +112,11 @@ class BigIssueTrac implements WebToolIntegration {
     match() {
         return $$.getAttribute('meta[name=application-name]', 'content') == 'BigIssueTrac';
     }
-    
+
     /**
      * The identifier of the element, which contains the task details
      * and inside which the button will be rendered.
-     */    
+     */
     issueElementSelector = [
         '.ticket'
     ];
@@ -125,7 +125,7 @@ class BigIssueTrac implements WebToolIntegration {
      * Extracts information about the issue (ticket or task) from a Web
      * page by querying the DOM model.
      */
-    getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
+    getIssue(issueElement: HTMLElement, source: Source) {
 
         const issueId = $$.try('.ticket-id', issueElement).textContent;
         const issueName = $$.try('.ticket-name', issueElement).textContent;
@@ -135,14 +135,16 @@ class BigIssueTrac implements WebToolIntegration {
         const tagNames = $$.all('.labels', issueElement).map(label => label.textContent);
         const serviceType = 'BigIssueTrac'
 
-        return { issueId, issueName, issueUrl, projectName, serviceUrl, serviceType, tagNames };
+        return {
+            issueId, issueName, issueUrl, projectName, serviceUrl, serviceType, tagNames
+        } as WebToolIssue;
     }
 
     /**
      * Inserts the timer button for the identified issue into a Web page.
      */
     render(issueElement: HTMLElement, linkElement: HTMLElement) {
-        var host = $$('.link-list', issueElement);
+        const host = $$('.link-list', issueElement);
         if (host) {
             const container = $$.create('li');
             container.appendChild(linkElement);
