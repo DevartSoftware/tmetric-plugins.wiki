@@ -60,7 +60,7 @@ class BigIssueTrac implements WebToolIntegration {
      * Extracts information about the issue (ticket or task) from a Web
      * page by querying the DOM model.
      */
-    getIssue(issueElement: HTMLElement, source: Source): WebToolIssue {
+    getIssue(issueElement: HTMLElement, source: Source) {
         return undefined;    
     }
 
